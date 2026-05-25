@@ -1,0 +1,147 @@
+﻿<!-- Views/PosView.xaml -->
+<UserControl x:Class="AuraStore.Views.PosView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="400"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Panel - Products -->
+        <StackPanel Margin="0,0,20,0">
+            <TextBlock Text="POS Terminal" FontSize="28" FontWeight="Bold" 
+                       Foreground="{StaticResource TextColor}" FontFamily="{StaticResource HeadingFont}"
+                       Margin="0,0,0,20"/>
+
+            <!-- Search -->
+            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" 
+                     Margin="0,0,0,15" Height="40"/>
+
+            <!-- Products Grid -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="500">
+                <ItemsControl ItemsSource="{Binding Products}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="15">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextColor}"/>
+                                        <TextBlock Text="{Binding SKU}" FontSize="11" Foreground="{StaticResource TextLightColor}" Margin="0,5,0,0"/>
+                                        <TextBlock Text="{Binding Price, StringFormat='${0:F2}'}" FontSize="18" FontWeight="Bold" 
+                                                   Foreground="{StaticResource AccentColor}" Margin="0,5,0,0"/>
+                                    </StackPanel>
+
+                                    <Button Grid.Column="1" Content="Add to Order" 
+                                            Command="{Binding DataContext.AddToCartCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource PrimaryButton}" Height="35" FontSize="12"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+
+        <!-- Right Panel - Cart -->
+        <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Current Order" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextColor}"/>
+                <TextBlock Text="{Binding CartItemCount} items" FontSize="11" Foreground="{StaticResource TextLightColor}" Margin="0,5,0,15"/>
+
+                <!-- Cart Items -->
+                <ScrollViewer Height="350">
+                    <ItemsControl ItemsSource="{Binding Cart}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource SecondaryColor}" BorderThickness="0,0,0,0.5" Padding="0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="60"/>
+                                            <ColumnDefinition Width="40"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Product.Name}" FontWeight="Bold" FontSize="13"/>
+                                            <TextBlock Text="{Binding Total, StringFormat='${0:F2}'}" FontSize="11" Foreground="{StaticResource AccentColor}"/>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Content="-" Width="25" Height="25" Command="{Binding DataContext.UpdateQuantityCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding RelativeSource={RelativeSource Self}, Path=DataContext}">
+                                                <Button.CommandParameter>
+                                                    <MultiBinding>
+                                                        <Binding Path="."/>
+                                                        <Binding Source="{x:Static system:Int32.MaxValue}"/>
+                                                    </MultiBinding>
+                                                </Button.CommandParameter>
+                                            </Button>
+                                            <TextBlock Text="{Binding Quantity}" Width="30" TextAlignment="Center" VerticalAlignment="Center"/>
+                                            <Button Content="+" Width="25" Height="25"/>
+                                        </StackPanel>
+
+                                        <Button Grid.Column="2" Content="✕" Style="{StaticResource DangerButton}" 
+                                                Width="30" Height="30" FontSize="12"
+                                                Command="{Binding DataContext.RemoveFromCartCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Totals -->
+                <Border Background="{StaticResource BackgroundColor}" Padding="15" Margin="0,15,0,15" CornerRadius="8">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Subtotal" Foreground="{StaticResource TextLightColor}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Subtotal, StringFormat='${0:F2}'}" FontWeight="Bold"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="VAT (14%)" Foreground="{StaticResource TextLightColor}"/>
+                            <TextBlock Grid.Column="1" Text="{Binding VAT, StringFormat='${0:F2}'}"/>
+                        </Grid>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Total" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Total, StringFormat='${0:F2}'}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource AccentColor}"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Payment Method -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                    <RadioButton Content="Cash" GroupName="Payment" IsChecked="{Binding SelectedPaymentMethod, Converter={StaticResource EqualsConverter}, ConverterParameter='Cash'}"
+                                 Margin="0,0,15,0" Foreground="{StaticResource TextColor}"/>
+                    <RadioButton Content="Visa" GroupName="Payment" IsChecked="{Binding SelectedPaymentMethod, Converter={StaticResource EqualsConverter}, ConverterParameter='Visa'}"
+                                 Foreground="{StaticResource TextColor}"/>
+                </StackPanel>
+
+                <!-- Complete Sale Button -->
+                <Button Content="COMPLETE SALE" Command="{Binding CompleteSaleCommand}" Style="{StaticResource PrimaryButton}" Height="50" FontSize="16" FontWeight="Bold"/>
+
+                <Button Content="Clear Cart" Command="{Binding ClearCartCommand}" Style="{StaticResource SecondaryButton}" Height="40" Margin="0,10,0,0" FontSize="12"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,122 @@
+﻿<!-- Views/LoginWindow.xaml -->
+<Window x:Class="AuraStore.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AURA Store Management" 
+        Height="550" Width="900"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="NoResize"
+        Background="{StaticResource BackgroundColor}">
+
+    <Grid>
+        <!-- Left Panel - Branding -->
+        <Border Background="{StaticResource PrimaryColor}" CornerRadius="0,30,30,0">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="40">
+                <TextBlock Text="AURA" FontSize="48" FontWeight="Bold" Foreground="{StaticResource AccentColor}" 
+                           FontFamily="{StaticResource HeadingFont}" TextAlignment="Center"/>
+                <TextBlock Text="STORE MANAGEMENT" FontSize="16" Foreground="White" 
+                           Opacity="0.7" TextAlignment="Center" Margin="0,5,0,30"/>
+                <TextBlock FontSize="18" Foreground="White" FontStyle="Italic" 
+                           TextWrapping="Wrap" TextAlignment="Center" Opacity="0.9">
+                            Elegance is not about being noticed, it's about being remembered.
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
+        <!-- Right Panel - Login/Register Form -->
+        <Grid Width="400" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,80,0">
+
+            <!-- Login Mode -->
+            <StackPanel Visibility="{Binding IsLoginMode, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="Welcome Back" FontSize="28" FontWeight="Bold" 
+                           Foreground="{StaticResource TextColor}" FontFamily="{StaticResource HeadingFont}"/>
+                <TextBlock Text="Sign in to continue" FontSize="14" Foreground="{StaticResource TextLightColor}" Margin="0,5,0,30"/>
+
+                <TextBox Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" 
+                         Margin="0,0,0,15" Height="45"/>
+                <PasswordBox x:Name="PasswordBox" Margin="0,0,0,25" Height="45">
+                    <PasswordBox.Style>
+                        <Style TargetType="PasswordBox">
+                            <Setter Property="Background" Value="{StaticResource SurfaceColor}"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource SecondaryColor}"/>
+                            <Setter Property="BorderThickness" Value="1"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="FontSize" Value="14"/>
+                        </Style>
+                    </PasswordBox.Style>
+                </PasswordBox>
+
+                <Button Content="Sign In" Command="{Binding LoginCommand}" 
+                        Style="{StaticResource PrimaryButton}" Height="45"/>
+
+                <TextBlock Foreground="{StaticResource TextLightColor}" 
+                           TextAlignment="Center" Margin="0,20,0,0">
+                    <Hyperlink Command="{Binding SwitchModeCommand}" 
+                               Foreground="{StaticResource AccentColor}">
+                        <Run Text="Don't have an account? Register"/>
+                    </Hyperlink>
+                </TextBlock>
+            </StackPanel>
+
+            <!-- Register Mode -->
+            <StackPanel Visibility="{Binding IsRegisterMode , Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="Create Account" FontSize="28" FontWeight="Bold" 
+                           Foreground="{StaticResource TextColor}" FontFamily="{StaticResource HeadingFont}"/>
+                <TextBlock Text="Join AURA today" FontSize="14" Foreground="{StaticResource TextLightColor}" Margin="0,5,0,30"/>
+
+                <TextBox Text="{Binding RegisterUsername, UpdateSourceTrigger=PropertyChanged}" 
+                         Margin="0,0,0,15" Height="45"/>
+                <PasswordBox x:Name="RegisterPasswordBox" Margin="0,0,0,15" Height="45">
+                    <PasswordBox.Style>
+                        <Style TargetType="PasswordBox">
+                            <Setter Property="Background" Value="{StaticResource SurfaceColor}"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource SecondaryColor}"/>
+                            <Setter Property="BorderThickness" Value="1"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="FontSize" Value="14"/>
+                        </Style>
+                    </PasswordBox.Style>
+                </PasswordBox>
+                <PasswordBox x:Name="ConfirmPasswordBox" Margin="0,0,0,15" Height="45">
+                    <PasswordBox.Style>
+                        <Style TargetType="PasswordBox">
+                            <Setter Property="Background" Value="{StaticResource SurfaceColor}"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource SecondaryColor}"/>
+                            <Setter Property="BorderThickness" Value="1"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="FontSize" Value="14"/>
+                        </Style>
+                    </PasswordBox.Style>
+                </PasswordBox>
+
+                <ComboBox ItemsSource="{Binding Roles}" SelectedItem="{Binding SelectedRole}"
+                          Height="45" Margin="0,0,0,25">
+                    <ComboBox.Style>
+                        <Style TargetType="ComboBox">
+                            <Setter Property="Background" Value="{StaticResource SurfaceColor}"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource SecondaryColor}"/>
+                            <Setter Property="BorderThickness" Value="1"/>
+                            <Setter Property="Padding" Value="10,8"/>
+                        </Style>
+                    </ComboBox.Style>
+                </ComboBox>
+
+                <Button Content="Create Account" Command="{Binding RegisterCommand}" 
+                        Style="{StaticResource PrimaryButton}" Height="45"/>
+
+                <TextBlock Foreground="{StaticResource TextLightColor}" 
+                           TextAlignment="Center" Margin="0,20,0,0">
+                    <Hyperlink Command="{Binding SwitchModeCommand}" 
+                               Foreground="{StaticResource AccentColor}">
+                        <Run Text="Already have an account? Sign In"/>
+                    </Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </Grid>
+
+        <!-- Close Button -->
+        <Button Content="✕" Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Top" 
+                Margin="0,10,10,0" Cursor="Hand" Background="Transparent" Foreground="{StaticResource TextLightColor}"
+                Click="CloseButton_Click" FontSize="16"/>
+    </Grid>
+</Window>
